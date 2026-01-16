@@ -1,0 +1,57 @@
+version: "1.0"
+
+server:
+  host: "0.0.0.0"
+  port: 8080
+  enableMetrics: true
+  enablePprof: false
+
+logging:
+  level: "INFO"
+  format: "json"
+
+sources:
+  - id: mqtt-source
+    name: "MQTT 数据源"
+    type: MQTT_CLIENT
+    enabled: true
+    connection:
+      broker: "tcp://localhost:1883"
+      clientID: "iot-proxy-source"
+      username: ""
+      password: ""
+    config:
+      topic: "sensors/#"
+      qos: 1
+      autoReconnect: true
+
+sinks:
+  - id: mqtt-sink
+    name: "MQTT 发布"
+    type: MQTT_PUBLISHER
+    enabled: true
+    connection:
+      broker: "tcp://localhost:1883"
+      clientID: "iot-proxy-sink"
+      username: ""
+      password: ""
+    config:
+      topic: "processed/{source_id}"
+      qos: 1
+      retained: false
+
+routes:
+  - id: mqtt-passthrough
+    name: "MQTT 消息透传"
+    from: mqtt-source
+    to:
+      - mqtt-sink
+    enabled: true
+
+monitoring:
+  metrics:
+    enabled: true
+    path: "/metrics"
+  health:
+    enabled: true
+    path: "/health"

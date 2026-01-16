@@ -1,0 +1,10 @@
+# CoAP Client Sink 基本配置示例
+sinks:
+  - id: my-coap-client
+    name: "CoAP 客户端输出"
+    type: COAP_CLIENT
+    enabled: true
+    connection:
+      address: "localhost:5683"
+    config:
+      timeout: 30

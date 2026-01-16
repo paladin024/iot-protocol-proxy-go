@@ -1,0 +1,16 @@
+# TCP Server Source 基本配置示例
+# 复制此配置到主配置文件中
+
+sources:
+  - id: my-tcp-server
+    name: "TCP 服务器数据源"
+    type: TCP_SERVER
+    enabled: true
+
+    # 连接配置
+    connection:
+      address: ":9000"  # 监听地址
+
+    # 服务器配置
+    config:
+      timeout: 30  # 读写超时(秒)

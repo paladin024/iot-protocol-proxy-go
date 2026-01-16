@@ -1,0 +1,16 @@
+# UDP Server Source 基本配置示例
+# 复制此配置到主配置文件中
+
+sources:
+  - id: my-udp-server
+    name: "UDP 服务器数据源"
+    type: UDP_SERVER
+    enabled: true
+
+    # 连接配置
+    connection:
+      address: ":9001"  # 监听地址
+
+    # 服务器配置
+    config:
+      bufferSize: 4096  # 接收缓冲区大小(字节)

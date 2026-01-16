@@ -1,0 +1,11 @@
+# WebSocket Server Source 基本配置示例
+sources:
+  - id: my-ws-server
+    name: "WebSocket 服务器数据源"
+    type: WEBSOCKET_SERVER
+    enabled: true
+    connection:
+      address: ":8081"
+    config:
+      path: "/ws"
+      timeout: 30

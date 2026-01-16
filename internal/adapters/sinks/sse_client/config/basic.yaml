@@ -1,0 +1,11 @@
+# SSE Client Sink 基本配置示例
+sinks:
+  - id: my-sse-client
+    name: "SSE 客户端输出"
+    type: SSE_CLIENT
+    enabled: true
+    connection:
+      url: "http://localhost:8082/events"
+    config:
+      timeout: 30
+      reconnect: true

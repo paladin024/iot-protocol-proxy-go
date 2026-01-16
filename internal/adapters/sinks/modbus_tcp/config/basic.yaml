@@ -1,0 +1,11 @@
+# ModBus TCP Sink 基本配置示例
+sinks:
+  - id: my-modbus-tcp-sink
+    name: "ModBus TCP 输出"
+    type: MODBUS_TCP
+    enabled: true
+    connection:
+      address: "192.168.1.100:502"
+    config:
+      slaveID: 1
+      timeout: 10

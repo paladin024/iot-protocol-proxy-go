@@ -1,0 +1,25 @@
+# MQTT Sink 基本配置示例
+# 复制此配置到主配置文件中
+
+sinks:
+  - id: my-mqtt-sink
+    name: "MQTT 发布"
+    type: MQTT_PUBLISHER
+    enabled: true
+
+    # 连接配置
+    connection:
+      broker: "tcp://broker.example.com:1883"
+      clientID: "iot-proxy-sink-{random}"
+      username: ""
+      password: ""
+
+    # 发布配置
+    config:
+      topic: "processed/messages"  # 默认主题，消息中可覆盖
+      qos: 1
+      retained: false
+
+    # TLS 配置（可选）
+    tls:
+      enabled: false

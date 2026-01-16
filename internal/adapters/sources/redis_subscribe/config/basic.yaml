@@ -1,0 +1,15 @@
+# Redis Subscribe Source 基本配置示例
+sources:
+  - id: my-redis-subscribe
+    name: "Redis 订阅数据源"
+    type: REDIS_SUBSCRIBE
+    enabled: true
+    connection:
+      address: "localhost:6379"
+      password: ""
+      db: 0
+    config:
+      channels:
+        - "iot-channel-1"
+        - "iot-channel-2"
+      pattern: false

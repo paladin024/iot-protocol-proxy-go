@@ -1,0 +1,13 @@
+# Redis Publish Sink 基本配置示例
+sinks:
+  - id: my-redis-publish
+    name: "Redis 发布输出"
+    type: REDIS_PUBLISH
+    enabled: true
+    connection:
+      address: "localhost:6379"
+      password: ""
+      db: 0
+    config:
+      channel: "iot-output"
+      timeout: 5

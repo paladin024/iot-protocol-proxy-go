@@ -1,0 +1,14 @@
+# ModBus TCP Master Source 基本配置示例
+sources:
+  - id: my-modbus-tcp-master
+    name: "ModBus TCP 主站数据源"
+    type: MODBUS_TCP_MASTER
+    enabled: true
+    connection:
+      address: "192.168.1.100:502"
+    config:
+      slaveID: 1
+      function: 3  # 1=Read Coils, 2=Read Discrete Inputs, 3=Read Holding Registers, 4=Read Input Registers
+      address: 0   # Register起始地址
+      quantity: 10 # 读取寄存器数量
+      interval: 5  # 轮询间隔(秒)

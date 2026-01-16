@@ -1,0 +1,33 @@
+# MQTT Source 基本配置示例
+# 复制此配置到主配置文件中
+
+sources:
+  - id: my-mqtt-source
+    name: "MQTT 数据源"
+    type: MQTT_CLIENT
+    enabled: true
+
+    # 连接配置
+    connection:
+      broker: "tcp://broker.example.com:1883"
+      clientID: "iot-proxy-{random}"
+      username: ""
+      password: ""
+      cleanSession: true
+      keepAlive: 60
+
+    # 订阅配置
+    config:
+      topics:
+        - "sensors/#"
+        - "devices/+/data"
+      qos: 1
+      autoReconnect: true
+
+    # TLS 配置（可选）
+    tls:
+      enabled: false
+      # certFile: "/path/to/cert.pem"
+      # keyFile: "/path/to/key.pem"
+      # caFile: "/path/to/ca.pem"
+      # insecureSkipVerify: false

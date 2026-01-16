@@ -1,0 +1,14 @@
+# AMQP Consumer Source 基本配置示例
+sources:
+  - id: my-amqp-consumer
+    name: "AMQP 消费者数据源"
+    type: AMQP_CONSUMER
+    enabled: true
+    connection:
+      url: "amqp://guest:guest@localhost:5672/"
+    config:
+      queue: "iot-queue"
+      exchange: "iot-exchange"
+      routingKey: "iot-routing-key"
+      autoAck: false
+      reconnect: true

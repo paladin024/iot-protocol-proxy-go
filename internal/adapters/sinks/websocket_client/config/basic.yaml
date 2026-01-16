@@ -1,0 +1,12 @@
+# WebSocket Client Sink 基本配置示例
+sinks:
+  - id: my-ws-client
+    name: "WebSocket 客户端输出"
+    type: WEBSOCKET_CLIENT
+    enabled: true
+    connection:
+      url: "ws://localhost:8081/ws"
+    config:
+      timeout: 30
+      reconnect: true
+      pingInterval: 30

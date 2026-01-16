@@ -1,0 +1,12 @@
+# Kafka Consumer Source 基本配置示例
+sources:
+  - id: my-kafka-consumer
+    name: "Kafka 消费者数据源"
+    type: KAFKA_CONSUMER
+    enabled: true
+    connection:
+      brokers:
+        - "localhost:9092"
+    config:
+      topic: "iot-topic"
+      groupID: "iot-proxy-consumer"
